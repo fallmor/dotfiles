@@ -2,7 +2,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     hello-go = {
-      url = "git+file:///home/mor/hello-go";
+      url = "git+ssh://git@github.com/fallmor/hello-go";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

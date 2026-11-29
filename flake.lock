@@ -13,11 +13,11 @@
         "rev": "a612d1dcb48feeda67e3e8983c7bffae259223fd",
         "revCount": 2,
         "type": "git",
-        "url": "file:///home/mor/hello-go"
+        "url": "ssh://git@github.com/fallmor/hello-go"
       },
       "original": {
         "type": "git",
-        "url": "file:///home/mor/hello-go"
+        "url": "ssh://git@github.com/fallmor/hello-go"
       }
     },
     "nixpkgs": {
