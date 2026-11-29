@@ -56,7 +56,7 @@
     isNormalUser = true;
     description = "Mor Fall";
     extraGroups = [ "networkmanager" "wheel" ];
-    openssh.authorizedKeys.keys = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILfWZrVEMzkBZ6tQ6LQjJN0SssSJswOgSRQHdlW1r1Np oumykebe@mbp-de-oumy.home"];
+    openssh.authorizedKeys.keys = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILfWZrVEMzkBZ6tQ6LQjJN0SssSJswOgSRQHdlW1r1Np mf@utm"];
     packages = with pkgs; [];
   };
 programs.neovim = {
