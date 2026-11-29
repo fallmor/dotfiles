@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, ... }:
+{ config, pkgs, hello-go, ... }:
 
 {
   imports =
@@ -59,10 +59,34 @@
     openssh.authorizedKeys.keys = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILfWZrVEMzkBZ6tQ6LQjJN0SssSJswOgSRQHdlW1r1Np oumykebe@mbp-de-oumy.home"];
     packages = with pkgs; [];
   };
-programs.vim = {
+programs.neovim = {
   enable = true;
   defaultEditor = true;
+  viAlias = true;   # « vi » et « vim » lanceront Neovim
+  vimAlias = true;
+  configure = {
+    packages.mesPlugins.start = with pkgs.vimPlugins; [ vim-nix nvim-lspconfig ];
+    customRC = ''
+      lua << EOF
+      vim.lsp.config('nixd', {
+        settings = { nixd = {
+          formatting = { command = { "nixfmt" } },
+          options = { nixos = { expr = '(builtins.getFlake "/home/mor/nixos-config").nixosConfigurations.nixos.options' } },
+        } },
+      })
+      vim.lsp.enable('nixd')
+      vim.api.nvim_create_autocmd('LspAttach', { callback = function(ev)
+        vim.lsp.completion.enable(true, ev.data.client_id, ev.buf, { autotrigger = true })
+      end })
+      EOF
+    '';
+  };
 };
+
+environment.systemPackages = with pkgs; [ 
+  git nixd nixfmt 
+  hello-go.packages.x86_64-linux.default
+];
 nix.settings.experimental-features = [ "nix-command" "flakes" ];
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
