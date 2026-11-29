@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795971519,
-        "narHash": "sha256-e2D0IhI3QJRlD6HdH5BX7/Pu1GEUpkdbjaVPuSgRrQ8=",
+        "lastModified": 1795971645,
+        "narHash": "sha256-V5UxvFLACr3KtCXoSZ2IsET5sVVTNa20Lzw6hmWiWF0=",
         "ref": "refs/heads/master",
-        "rev": "71fd7958a311d01ffc0444eb5897c977ec65c0fa",
-        "revCount": 1,
+        "rev": "a612d1dcb48feeda67e3e8983c7bffae259223fd",
+        "revCount": 2,
         "type": "git",
         "url": "file:///home/mor/hello-go"
       },
