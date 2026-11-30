@@ -291,7 +291,7 @@
   };
 
   xdg.configFile."zed/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/home/zed-settings.json";
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/home/zed-settings.json";
 
   xdg.configFile."ghostty/config".text = ''
     font-family = "JetBrainsMono Nerd Font"

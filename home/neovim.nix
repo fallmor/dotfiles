@@ -13,5 +13,5 @@
 
   # Lien vers le dépôt, pas une copie dans /nix/store : lazy.nvim réécrit lazy-lock.json
   xdg.configFile."nvim".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/home/nvim";
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/home/nvim";
 }
