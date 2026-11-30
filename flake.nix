@@ -12,9 +12,13 @@
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
   };
 
-  outputs = { nixpkgs, nixpkgs-darwin, hello-go, nix-darwin, ... }: {
+  outputs = { nixpkgs, nixpkgs-darwin, hello-go, nix-darwin, home-manager, ... }: {
     formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
     formatter.aarch64-darwin = nixpkgs-darwin.legacyPackages.aarch64-darwin.nixfmt;
 
@@ -24,7 +28,18 @@
     };
 
     darwinConfigurations.air-de-mor = nix-darwin.lib.darwinSystem {
-      modules = [ ./darwin.nix ];
+      modules = [
+        ./darwin.nix
+        home-manager.darwinModules.home-manager
+        {
+          # home-manager réutilise le nixpkgs du système au lieu d'en évaluer un second
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          # Un fichier déjà présent (ex. ~/.zshrc) est renommé au lieu de bloquer
+          home-manager.backupFileExtension = "before-hm";
+          home-manager.users.mor = import ./home;
+        }
+      ];
     };
   };
 }

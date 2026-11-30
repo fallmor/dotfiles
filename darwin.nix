@@ -1,6 +1,8 @@
 { pkgs, ... }:
 {
   nixpkgs.hostPlatform = "aarch64-darwin";
+  # vault et vscode ne sont pas libres
+  nixpkgs.config.allowUnfree = true;
 
   # Determinate gère déjà Nix : nix-darwin ne doit pas y toucher
   nix.enable = false;
@@ -9,12 +11,39 @@
   users.users.mor.home = "/Users/mor";
   networking.hostName = "air-de-mor";
 
-  environment.systemPackages = with pkgs; [ git neovim nixd nixfmt ];
-
   # Sans ça, zsh ne trouve pas les paquets installés par nix-darwin
   programs.zsh.enable = true;
 
   security.pam.services.sudo_local.touchIdAuth = true;
+
+  fonts.packages = with pkgs.nerd-fonts; [ jetbrains-mono symbols-only ];
+
+  # Apps graphiques, installées dans /Applications/Nix Apps
+  environment.systemPackages = with pkgs; [ git ghostty-bin utm zed-editor pear-desktop ];
+
+  system.defaults = {
+    dock = {
+      autohide = true;
+      show-recents = false;
+      tilesize = 48;
+    };
+    finder = {
+      AppleShowAllExtensions = true;
+      ShowPathbar = true;
+      ShowStatusBar = true;
+      FXPreferredViewStyle = "Nlsv";
+    };
+    screencapture = {
+      location = "~/Desktop";
+      type = "png";
+      disable-shadow = true;
+    };
+    NSGlobalDomain = {
+      KeyRepeat = 2;
+      InitialKeyRepeat = 15;
+      ApplePressAndHoldEnabled = false;
+    };
+  };
 
   # Version du format au premier install, ne jamais la changer
   system.stateVersion = 6;
