@@ -16,10 +16,20 @@
 
   security.pam.services.sudo_local.touchIdAuth = true;
 
-  fonts.packages = with pkgs.nerd-fonts; [ jetbrains-mono symbols-only ];
+  fonts.packages = with pkgs.nerd-fonts; [
+    jetbrains-mono
+    symbols-only
+  ];
 
   # Apps graphiques, installées dans /Applications/Nix Apps
-  environment.systemPackages = with pkgs; [ git ghostty-bin utm zed-editor pear-desktop ];
+  environment.systemPackages = with pkgs; [
+    git
+    ghostty-bin
+    utm
+    zed-editor
+    pear-desktop
+    (pkgs.callPackage ./pkgs/stremio.nix { })
+  ];
 
   system.defaults = {
     dock = {
