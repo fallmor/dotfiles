@@ -29,7 +29,20 @@
     zed-editor
     pear-desktop
     (pkgs.callPackage ./pkgs/stremio.nix { })
+    pkgs.shottr
   ];
+
+  stylix = {
+    enable = true;
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-hard.yaml";
+    fonts.monospace = {
+      package = pkgs.nerd-fonts.jetbrains-mono;
+      name = "JetBrainsMono Nerd Font";
+    };
+  };
+  stylix.enableReleaseChecks = false;
+
+  home-manager.users.mor.stylix.targets.neovim.enable = false;
 
   system.defaults = {
     dock = {
@@ -44,7 +57,7 @@
       FXPreferredViewStyle = "Nlsv";
     };
     screencapture = {
-      location = "~/Desktop";
+      location = "~/Pictures/Screenshots";
       type = "png";
       disable-shadow = true;
     };

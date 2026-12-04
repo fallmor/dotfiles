@@ -95,9 +95,6 @@
     syntaxHighlighting.enable = true;
 
     shellAliases = {
-      ls = "eza --icons";
-      ll = "eza -l --icons";
-      la = "eza -la --icons";
       cat = "bat";
 
       g = "git";
@@ -244,7 +241,6 @@
 
   programs.bat = {
     enable = true;
-    config.theme = "TwoDark";
   };
 
   programs.direnv = {
@@ -258,6 +254,11 @@
       colorArg = "always";
       pager = "delta --dark --paging=never";
     };
+  };
+
+  programs.nh = {
+    enable = true;
+    flake = "${config.home.homeDirectory}/dotfiles";
   };
 
   programs.tmux = {
@@ -289,6 +290,34 @@
       ServerAliveInterval = 60;
     };
   };
+
+  xdg.configFile."rex/stylix.ghostty".text =
+    let
+      c = config.lib.stylix.colors.withHashtag;
+    in
+    ''
+      background = ${c.base00}
+      foreground = ${c.base05}
+      cursor-color = ${c.base05}
+      selection-background = ${c.base02}
+      selection-foreground = ${c.base05}
+      palette = 0=${c.base00}
+      palette = 1=${c.base08}
+      palette = 2=${c.base0B}
+      palette = 3=${c.base0A}
+      palette = 4=${c.base0D}
+      palette = 5=${c.base0E}
+      palette = 6=${c.base0C}
+      palette = 7=${c.base05}
+      palette = 8=${c.base03}
+      palette = 9=${c.base08}
+      palette = 10=${c.base0B}
+      palette = 11=${c.base0A}
+      palette = 12=${c.base0D}
+      palette = 13=${c.base0E}
+      palette = 14=${c.base0C}
+      palette = 15=${c.base07}
+    '';
 
   xdg.configFile."zed/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/home/zed-settings.json";

@@ -16,30 +16,52 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
-  };
-
-  outputs = { nixpkgs, nixpkgs-darwin, hello-go, nix-darwin, home-manager, ... }: {
-    formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
-    formatter.aarch64-darwin = nixpkgs-darwin.legacyPackages.aarch64-darwin.nixfmt;
-
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit hello-go; };
-      modules = [ ./configuration.nix ];
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
-
-    darwinConfigurations.air-de-mor = nix-darwin.lib.darwinSystem {
-      modules = [
-        ./darwin.nix
-        home-manager.darwinModules.home-manager
-        {
-          # home-manager réutilise le nixpkgs du système au lieu d'en évaluer un second
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          # Un fichier déjà présent (ex. ~/.zshrc) est renommé au lieu de bloquer
-          home-manager.backupFileExtension = "before-hm";
-          home-manager.users.mor = import ./home;
-        }
-      ];
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
   };
+
+  outputs =
+    {
+      nixpkgs,
+      nixpkgs-darwin,
+      hello-go,
+      nix-darwin,
+      home-manager,
+      nix-index-database,
+      stylix,
+      ...
+    }:
+    {
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
+      formatter.aarch64-darwin = nixpkgs-darwin.legacyPackages.aarch64-darwin.nixfmt;
+
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit hello-go; };
+        modules = [ ./configuration.nix ];
+      };
+
+      darwinConfigurations.air-de-mor = nix-darwin.lib.darwinSystem {
+        modules = [
+          ./darwin.nix
+          home-manager.darwinModules.home-manager
+          {
+            # home-manager réutilise le nixpkgs du système au lieu d'en évaluer un second
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            # Un fichier déjà présent (ex. ~/.zshrc) est renommé au lieu de bloquer
+            home-manager.backupFileExtension = "before-hm";
+            home-manager.users.mor = import ./home;
+          }
+          nix-index-database.darwinModules.nix-index
+          { programs.nix-index-database.comma.enable = true; }
+          stylix.darwinModules.stylix
+        ];
+      };
+    };
 }
