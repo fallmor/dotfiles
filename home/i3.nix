@@ -58,33 +58,39 @@ in
         };
         focus.followMouse = false;
 
-        startup = [
-          {
-            command = "spice-vdagent";
-            notification = false;
+        # Remplacés par les bindcode de extraConfig
+        keybindings = lib.mkOptionDefault (
+          lib.genAttrs (lib.concatMap (k: [
+            "${mod}+${k}"
+            "${mod}+Shift+${k}"
+          ]) (map toString (lib.range 0 9))) (_: null)
+          // {
+            "${mod}+d" = "exec rofi -show drun";
+            "${mod}+Tab" = "exec rofi -show window";
+            "${mod}+h" = "focus left";
+            "${mod}+j" = "focus down";
+            "${mod}+k" = "focus up";
+            "${mod}+l" = "focus right";
+            "${mod}+Shift+h" = "move left";
+            "${mod}+Shift+j" = "move down";
+            "${mod}+Shift+k" = "move up";
+            "${mod}+Shift+l" = "move right";
+            "${mod}+b" = "split h";
+            "${mod}+v" = "split v";
+            "${mod}+Shift+x" = "exec i3lock -c ${lib.removePrefix "#" c.base00}";
+            "${mod}+Shift+s" = "exec maim -s | xclip -selection clipboard -t image/png";
           }
-        ];
-
-        keybindings = lib.mkOptionDefault {
-          "${mod}+d" = "exec rofi -show drun";
-          "${mod}+Tab" = "exec rofi -show window";
-          "${mod}+h" = "focus left";
-          "${mod}+j" = "focus down";
-          "${mod}+k" = "focus up";
-          "${mod}+l" = "focus right";
-          "${mod}+Shift+h" = "move left";
-          "${mod}+Shift+j" = "move down";
-          "${mod}+Shift+k" = "move up";
-          "${mod}+Shift+l" = "move right";
-          "${mod}+b" = "split h";
-          "${mod}+v" = "split v";
-          "${mod}+Shift+x" = "exec i3lock -c ${lib.removePrefix "#" c.base00}";
-          "${mod}+Shift+s" = "exec maim -s | xclip -selection clipboard -t image/png";
-        };
+        );
       };
       extraConfig = workspaces;
     };
   };
+
+  # picom est déjà géré par picom.service
+  xdg.configFile."autostart/picom.desktop".text = ''
+    [Desktop Entry]
+    Hidden=true
+  '';
 
   services.picom = {
     enable = true;
