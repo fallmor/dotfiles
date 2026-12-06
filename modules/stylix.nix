@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, username, ... }:
 {
   stylix = {
     enable = true;
@@ -10,5 +10,5 @@
     enableReleaseChecks = false;
   };
 
-  home-manager.users.mor.stylix.targets.neovim.enable = false;
+  home-manager.users.${username}.stylix.targets.neovim.enable = false;
 }

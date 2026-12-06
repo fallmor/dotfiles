@@ -1,4 +1,9 @@
-{ pkgs, hello-go, ... }:
+{
+  pkgs,
+  hello-go,
+  username,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
@@ -19,7 +24,7 @@
     variant = "mac";
   };
 
-  users.users.mor = {
+  users.users.${username} = {
     isNormalUser = true;
     description = "Mor Fall";
     extraGroups = [
@@ -47,6 +52,8 @@
   services.qemuGuest.enable = true;
 
   services.openssh.enable = true;
+
+  zramSwap.enable = true;
 
   nix.settings.experimental-features = [
     "nix-command"
