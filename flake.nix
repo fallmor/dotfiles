@@ -2,7 +2,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     hello-go = {
-      url = "git+ssh://git@github.com/fallmor/hello-go";
+      url = "github:fallmor/hello-go";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -24,6 +24,10 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
   };
 
   outputs =
@@ -35,8 +39,22 @@
       home-manager,
       nix-index-database,
       stylix,
+      rex,
       ...
     }:
+    let
+      homeManagerSettings =
+        { username, ... }:
+        {
+          # home-manager réutilise le nixpkgs du système au lieu d'en évaluer un second
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          # Un fichier déjà présent (ex. ~/.zshrc) est renommé au lieu de bloquer
+          home-manager.backupFileExtension = "before-hm";
+          home-manager.users.${username} = import ./home;
+          home-manager.sharedModules = [ rex.homeModules.default ];
+        };
+    in
     {
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
       formatter.aarch64-darwin = nixpkgs-darwin.legacyPackages.aarch64-darwin.nixfmt;
@@ -46,18 +64,26 @@
         modules = [ ./configuration.nix ];
       };
 
+      # Sur unstable comme le Mac, pour partager home-manager et stylix
+      nixosConfigurations.vm-m5 = nixpkgs-darwin.lib.nixosSystem {
+        specialArgs = {
+          inherit hello-go;
+          username = "morfall";
+        };
+        modules = [
+          ./hosts/vm-m5/configuration.nix
+          home-manager.nixosModules.home-manager
+          homeManagerSettings
+          stylix.nixosModules.stylix
+        ];
+      };
+
       darwinConfigurations.air-de-mor = nix-darwin.lib.darwinSystem {
+        specialArgs.username = "mor";
         modules = [
           ./darwin.nix
           home-manager.darwinModules.home-manager
-          {
-            # home-manager réutilise le nixpkgs du système au lieu d'en évaluer un second
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            # Un fichier déjà présent (ex. ~/.zshrc) est renommé au lieu de bloquer
-            home-manager.backupFileExtension = "before-hm";
-            home-manager.users.mor = import ./home;
-          }
+          homeManagerSettings
           nix-index-database.darwinModules.nix-index
           { programs.nix-index-database.comma.enable = true; }
           stylix.darwinModules.stylix
