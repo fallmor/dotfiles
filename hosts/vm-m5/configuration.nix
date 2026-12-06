@@ -68,6 +68,11 @@
       # Serveur Rex joignable depuis le Mac : ssh://morfall@vm-m5
       services.rex.enable = true;
       home.packages = [ pkgs.pgcli ];
+      # Pas de trousseau dans la VM
+      xdg.configFile."pgcli/config".text = ''
+        [main]
+        keyring = False
+      '';
       # Les changements de contexte vont dans le premier fichier
       home.sessionVariables.KUBECONFIG = lib.mkForce "$HOME/.kube/config:/etc/rancher/k3s/k3s.yaml";
     };
@@ -84,6 +89,10 @@
   services.postgresql = {
     enable = true;
     package = pkgs.postgresql_18;
+    settings = {
+      timezone = "Europe/Paris";
+      log_timezone = "Europe/Paris";
+    };
     ensureDatabases = [ username ];
     ensureUsers = [
       {
