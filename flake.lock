@@ -149,15 +149,15 @@
       "locked": {
         "lastModified": 1795971645,
         "narHash": "sha256-V5UxvFLACr3KtCXoSZ2IsET5sVVTNa20Lzw6hmWiWF0=",
-        "ref": "refs/heads/master",
+        "owner": "fallmor",
+        "repo": "hello-go",
         "rev": "a612d1dcb48feeda67e3e8983c7bffae259223fd",
-        "revCount": 2,
-        "type": "git",
-        "url": "ssh://git@github.com/fallmor/hello-go"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "ssh://git@github.com/fallmor/hello-go"
+        "owner": "fallmor",
+        "repo": "hello-go",
+        "type": "github"
       }
     },
     "home-manager": {
