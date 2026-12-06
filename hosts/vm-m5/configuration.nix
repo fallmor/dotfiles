@@ -19,11 +19,6 @@
   time.timeZone = "Europe/Paris";
   i18n.defaultLocale = "fr_FR.UTF-8";
   console.keyMap = "fr";
-  services.xserver.xkb = {
-    layout = "fr";
-    variant = "mac";
-  };
-
   users.users.${username} = {
     isNormalUser = true;
     description = "Mor Fall";
@@ -32,6 +27,7 @@
       "wheel"
     ];
     shell = pkgs.zsh;
+    linger = true;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIdqioCiqakUGpCc3jLBmltOBIyCKzSQg1+Ncxp4Brkp mor@air-de-mor"
     ];
@@ -39,8 +35,37 @@
 
   programs.zsh.enable = true;
 
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
+  # i3 est lancé par home-manager (home/i3.nix)
+  services.xserver = {
+    enable = true;
+    xkb = {
+      layout = "fr";
+      variant = "mac";
+    };
+    displayManager.lightdm.enable = true;
+    desktopManager.session = [
+      {
+        name = "home-manager";
+        start = ''
+          ${pkgs.runtimeShell} $HOME/.hm-xsession &
+          waitPID=$!
+        '';
+      }
+    ];
+  };
+  services.displayManager.defaultSession = "home-manager";
+  programs.dconf.enable = true;
+
+  stylix.image = pkgs.fetchurl {
+    url = "https://raw.githubusercontent.com/AngelJumbo/gruvbox-wallpapers/a403bfce623a28ee3c2ead4e33f2f747a6bdaedc/wallpapers/minimalistic/great-wave-of-kanagawa-gruvbox.png";
+    hash = "sha256-ZQtVxVTXIlTi6Pv7XKy+nFczBa5dduDRc4rLRlPbzbw=";
+  };
+  stylix.imageScalingMode = "fill";
+  home-manager.users.${username} = {
+    imports = [ ../../home/i3.nix ];
+    # Serveur Rex joignable depuis le Mac : ssh://morfall@vm-m5
+    services.rex.enable = true;
+  };
 
   services.pipewire = {
     enable = true;

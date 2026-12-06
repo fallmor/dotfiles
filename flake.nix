@@ -24,6 +24,10 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
   };
 
   outputs =
@@ -35,6 +39,7 @@
       home-manager,
       nix-index-database,
       stylix,
+      rex,
       ...
     }:
     let
@@ -47,6 +52,7 @@
           # Un fichier déjà présent (ex. ~/.zshrc) est renommé au lieu de bloquer
           home-manager.backupFileExtension = "before-hm";
           home-manager.users.${username} = import ./home;
+          home-manager.sharedModules = [ rex.homeModules.default ];
         };
     in
     {
