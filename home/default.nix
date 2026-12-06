@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ./extras.nix
@@ -119,6 +124,9 @@
 
       ".." = "cd ..";
       "..." = "cd ../..";
+    }
+    // lib.optionalAttrs pkgs.stdenv.isDarwin {
+      vm = "${pkgs.utm}/Applications/UTM.app/Contents/MacOS/utmctl start Nixos";
     };
 
     initContent = ''
