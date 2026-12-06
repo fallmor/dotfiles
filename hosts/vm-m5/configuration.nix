@@ -34,6 +34,14 @@
 
   programs.zsh.enable = true;
 
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
+
+  services.pipewire = {
+    enable = true;
+    pulse.enable = true;
+  };
+
   # UTM : presse-papier et résolution
   services.spice-vdagentd.enable = true;
   services.qemuGuest.enable = true;
