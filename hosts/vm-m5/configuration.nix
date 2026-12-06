@@ -61,10 +61,37 @@
     hash = "sha256-ZQtVxVTXIlTi6Pv7XKy+nFczBa5dduDRc4rLRlPbzbw=";
   };
   stylix.imageScalingMode = "fill";
-  home-manager.users.${username} = {
-    imports = [ ../../home/i3.nix ];
-    # Serveur Rex joignable depuis le Mac : ssh://morfall@vm-m5
-    services.rex.enable = true;
+  home-manager.users.${username} =
+    { lib, ... }:
+    {
+      imports = [ ../../home/i3.nix ];
+      # Serveur Rex joignable depuis le Mac : ssh://morfall@vm-m5
+      services.rex.enable = true;
+      home.packages = [ pkgs.pgcli ];
+      # Les changements de contexte vont dans le premier fichier
+      home.sessionVariables.KUBECONFIG = lib.mkForce "$HOME/.kube/config:/etc/rancher/k3s/k3s.yaml";
+    };
+
+  services.k3s = {
+    enable = true;
+    extraFlags = [ "--write-kubeconfig-mode=0644" ];
+  };
+  networking.firewall = {
+    allowedTCPPorts = [ 6443 ];
+    trustedInterfaces = [ "cni0" ];
+  };
+
+  services.postgresql = {
+    enable = true;
+    package = pkgs.postgresql_18;
+    ensureDatabases = [ username ];
+    ensureUsers = [
+      {
+        name = username;
+        ensureDBOwnership = true;
+        ensureClauses.superuser = true;
+      }
+    ];
   };
 
   services.pipewire = {

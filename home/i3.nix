@@ -24,6 +24,7 @@ in
 {
   home.packages = with pkgs; [
     ghostty
+    firefox
     maim
     xclip
     xdotool
