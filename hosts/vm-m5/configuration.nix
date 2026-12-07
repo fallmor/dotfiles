@@ -6,9 +6,11 @@
 }:
 {
   imports = [
-    ./hardware-configuration.nix
+    ./disko.nix
     ../../modules/stylix.nix
   ];
+
+  hardware.facter.reportPath = ./facter.json;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
