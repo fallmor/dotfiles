@@ -30,9 +30,7 @@
     ];
     shell = pkgs.zsh;
     linger = true;
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIdqioCiqakUGpCc3jLBmltOBIyCKzSQg1+Ncxp4Brkp mor@air-de-mor"
-    ];
+    openssh.authorizedKeys.keys = import ../../modules/ssh-keys.nix;
   };
 
   programs.zsh.enable = true;

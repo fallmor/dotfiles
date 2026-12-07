@@ -84,6 +84,14 @@
         ];
       };
 
+      nixosConfigurations.ovh-1 = nixpkgs-darwin.lib.nixosSystem {
+        specialArgs.username = "mor";
+        modules = [
+          ./hosts/ovh-1/configuration.nix
+          disko.nixosModules.disko
+        ];
+      };
+
       darwinConfigurations.air-de-mor = nix-darwin.lib.darwinSystem {
         specialArgs.username = "mor";
         modules = [

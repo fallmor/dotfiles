@@ -1,0 +1,21 @@
+host := `tofu output -raw host 2>/dev/null || true`
+
+order:
+    tofu apply
+
+key:
+    ssh-copy-id debian@{{host}}
+
+disks:
+    ssh debian@{{host}} lsblk
+
+# Efface le disque
+install:
+    nix run github:nix-community/nixos-anywhere -- --flake ../..#ovh-1 --build-on remote debian@{{host}}
+    ssh-keygen -R {{host}}
+
+deploy:
+    nix run nixpkgs#nixos-rebuild-ng -- switch --flake ../..#ovh-1 --target-host mor@{{host}} --build-host mor@{{host}} --sudo
+
+ssh:
+    ssh mor@{{host}}
