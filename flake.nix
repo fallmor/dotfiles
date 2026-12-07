@@ -24,6 +24,10 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
@@ -39,6 +43,7 @@
       home-manager,
       nix-index-database,
       stylix,
+      disko,
       rex,
       ...
     }:
@@ -72,9 +77,18 @@
         };
         modules = [
           ./hosts/vm-m5/configuration.nix
+          disko.nixosModules.disko
           home-manager.nixosModules.home-manager
           homeManagerSettings
           stylix.nixosModules.stylix
+        ];
+      };
+
+      nixosConfigurations.ovh-1 = nixpkgs-darwin.lib.nixosSystem {
+        specialArgs.username = "mor";
+        modules = [
+          ./hosts/ovh-1/configuration.nix
+          disko.nixosModules.disko
         ];
       };
 

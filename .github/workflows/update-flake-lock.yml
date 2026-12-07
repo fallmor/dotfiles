@@ -21,6 +21,7 @@ jobs:
           for config in \
             darwinConfigurations.air-de-mor.system \
             nixosConfigurations.vm-m5.config.system.build.toplevel \
+            nixosConfigurations.ovh-1.config.system.build.toplevel \
             nixosConfigurations.nixos.config.system.build.toplevel
           do
             nix eval --raw ".#$config.drvPath"
