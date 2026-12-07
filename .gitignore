@@ -1,5 +1,4 @@
 result
 .terraform/
-*.tfstate
 *.tfstate.*
 *openrc*.sh
