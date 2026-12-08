@@ -34,6 +34,13 @@
     pkgs.shottr
   ];
 
+  # Modèles locaux pour OpenCode, lancé au démarrage de la session.
+  # Le contexte par défaut (~4K) est trop court pour les prompts d'OpenCode.
+  home-manager.users.mor.services.ollama = {
+    enable = true;
+    environmentVariables.OLLAMA_CONTEXT_LENGTH = "32768";
+  };
+
   system.defaults = {
     dock = {
       autohide = true;
