@@ -1,7 +1,8 @@
 { config, pkgs, ... }:
 {
   # Pas de programs.neovim : il génère son propre init.lua, en conflit avec LazyVim
-  home.packages = [ pkgs.neovim ];
+  # gcc : nvim-treesitter compile ses parsers (le Mac a déjà clang)
+  home.packages = [ pkgs.neovim ] ++ pkgs.lib.optionals pkgs.stdenv.isLinux [ pkgs.gcc ];
   home.sessionVariables = {
     EDITOR = "nvim";
     VISUAL = "nvim";
