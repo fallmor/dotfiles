@@ -8,6 +8,7 @@
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
     ./disko.nix
+    ../../modules/nix-gc.nix
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
