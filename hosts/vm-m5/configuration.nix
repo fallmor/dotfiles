@@ -7,6 +7,7 @@
 {
   imports = [
     ./disko.nix
+    ../../modules/nix-gc.nix
     ../../modules/stylix.nix
   ];
 
