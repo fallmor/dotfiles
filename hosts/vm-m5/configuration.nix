@@ -93,6 +93,8 @@
     settings = {
       timezone = "Europe/Paris";
       log_timezone = "Europe/Paris";
+      shared_preload_libraries = "pg_stat_statements";
+      track_io_timing = true;
     };
     ensureDatabases = [ username ];
     ensureUsers = [
