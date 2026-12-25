@@ -38,6 +38,11 @@
   };
   services.fail2ban.enable = true;
 
+  services.tailscale = {
+    enable = true;
+    openFirewall = true;
+  };
+
   nix.settings = {
     experimental-features = [
       "nix-command"
