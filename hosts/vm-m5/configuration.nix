@@ -16,6 +16,10 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # Étend la racine quand le disque est agrandi dans UTM
+  boot.growPartition = true;
+  fileSystems."/".autoResize = true;
+
   networking.hostName = "vm-m5";
   networking.networkmanager.enable = true;
 
