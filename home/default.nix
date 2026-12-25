@@ -47,7 +47,6 @@
     # IaC, sécurité, CI
     opentofu
     ansible
-    vault
     trivy
     act
     cue
