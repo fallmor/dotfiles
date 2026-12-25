@@ -34,6 +34,9 @@
     pkgs.shottr
   ];
 
+  # Compilé sur place : trop lourd pour la VM
+  home-manager.users.mor.home.packages = [ pkgs.vault ];
+
   # Modèles locaux pour OpenCode, lancé au démarrage de la session.
   # Le contexte par défaut (~4K) est trop court pour les prompts d'OpenCode.
   home-manager.users.mor.services.ollama = {
