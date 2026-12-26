@@ -1,0 +1,50 @@
+name: stock-vps
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: stock-vps
+
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    env:
+      PLAN: vps-2027-model2
+      EUROPE: GRA SBG EU-WEST-RBX DE UK WAW EU-SOUTH-MIL
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+    steps:
+      # Garde le dernier stock connu, pour ne notifier que les retours
+      - uses: actions/cache/restore@v4
+        with:
+          path: stock
+          key: stock-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: stock-
+      - id: check
+        shell: bash
+        run: |
+          touch stock
+          curl -fsS --retry 3 --max-time 30 \
+            "https://eu.api.ovh.com/v1/vps/order/rule/datacenter?ovhSubsidiary=FR&planCode=$PLAN" |
+            jq -r '(env.EUROPE | split(" ")) as $eu | .datacenters[]
+              | select(.linuxStatus == "available" and IN(.datacenter; $eu[])) | .datacenter' |
+            sort > actuel
+          retour=$(comm -13 stock actuel | paste -sd ' ' -)
+          echo "En stock : $(paste -sd ' ' actuel)"
+          if [ -n "$retour" ]; then
+            curl -fsS --retry 3 --max-time 30 -o /dev/null \
+              -H "Title: VPS-2 en stock" -H "Priority: high" \
+              -d "Disponible : $retour" "https://ntfy.sh/$NTFY_TOPIC"
+          fi
+          if ! cmp -s stock actuel; then
+            mv actuel stock
+            echo "change=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.change == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: stock
+          key: stock-${{ github.run_id }}-${{ github.run_attempt }}
