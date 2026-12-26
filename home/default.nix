@@ -130,6 +130,7 @@
 
     initContent = ''
       source <(kubectl completion zsh)
+      compdef kubecolor=kubectl
 
       mkcd() { mkdir -p "$1" && cd "$1" }
 

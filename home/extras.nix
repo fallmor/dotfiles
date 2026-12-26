@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   home.packages = with pkgs; [
     fastfetch # résumé du système avec logo
@@ -51,4 +51,9 @@
   programs.fzf.historyWidget.command = "";
 
   programs.zsh.shellAliases.kubectl = "kubecolor";
+
+  # À charger après compinit et avant zsh-autosuggestions
+  programs.zsh.initContent = lib.mkOrder 600 ''
+    source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
+  '';
 }
