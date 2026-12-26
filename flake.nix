@@ -80,6 +80,8 @@
           disko.nixosModules.disko
           home-manager.nixosModules.home-manager
           homeManagerSettings
+          nix-index-database.nixosModules.nix-index
+          { programs.nix-index-database.comma.enable = true; }
           stylix.nixosModules.stylix
         ];
       };
