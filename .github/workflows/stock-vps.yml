@@ -4,8 +4,13 @@ on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      essai:
+        description: Envoyer une alerte d'essai
+        type: boolean
 
-permissions: {}
+permissions:
+  issues: write
 
 concurrency: stock-vps
 
@@ -16,6 +21,9 @@ jobs:
       PLAN: vps-2027-model2
       EUROPE: GRA SBG EU-WEST-RBX DE UK WAW EU-SOUTH-MIL
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ESSAI: ${{ inputs.essai }}
     steps:
       # Garde le dernier stock connu, pour ne notifier que les retours
       - uses: actions/cache/restore@v4
@@ -34,10 +42,12 @@ jobs:
             sort > actuel
           retour=$(comm -13 stock actuel | paste -sd ' ' -)
           echo "En stock : $(paste -sd ' ' actuel)"
+          if [ "$ESSAI" = true ]; then retour="essai $retour"; fi
           if [ -n "$retour" ]; then
+            gh issue create --title "VPS-2 en stock : $retour" --body "@$GITHUB_REPOSITORY_OWNER"
             curl -fsS --retry 3 --max-time 30 -o /dev/null \
               -H "Title: VPS-2 en stock" -H "Priority: high" \
-              -d "Disponible : $retour" "https://ntfy.sh/$NTFY_TOPIC"
+              -d "Disponible : $retour" "https://ntfy.sh/$NTFY_TOPIC" || true
           fi
           if ! cmp -s stock actuel; then
             mv actuel stock
