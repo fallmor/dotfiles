@@ -20,6 +20,18 @@
   boot.growPartition = true;
   fileSystems."/".autoResize = true;
 
+  # Applique la branche master dès qu'elle change
+  services.comin = {
+    enable = true;
+    remotes = [
+      {
+        name = "origin";
+        url = "https://github.com/fallmor/dotfiles.git";
+        branches.main.name = "master";
+      }
+    ];
+  };
+
   networking.hostName = "vm-m5";
   networking.networkmanager.enable = true;
 
