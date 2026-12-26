@@ -28,6 +28,10 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
+    comin = {
+      url = "github:nlewo/comin";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
@@ -44,6 +48,7 @@
       nix-index-database,
       stylix,
       disko,
+      comin,
       rex,
       ...
     }:
@@ -81,6 +86,8 @@
           home-manager.nixosModules.home-manager
           homeManagerSettings
           stylix.nixosModules.stylix
+          comin.nixosModules.comin
+          { nixpkgs.overlays = [ comin.overlays.default ]; }
         ];
       };
 
