@@ -8,6 +8,7 @@
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
     ./disko.nix
+    ./frenchio.nix
     ../../modules/nix-gc.nix
   ];
 
