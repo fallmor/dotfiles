@@ -63,10 +63,19 @@ resource "ovh_vps" "ovh_1" {
     }
   ]
 
+  plan_option = [
+    for code in ["option-auto-backup-2027-1-model2", "option-storage-local-2027-model2"] : {
+      plan_code    = code
+      duration     = "P1M"
+      pricing_mode = "default"
+      quantity     = 1
+    }
+  ]
+
   lifecycle {
     # destroy résilie l'abonnement
     prevent_destroy = true
-    ignore_changes  = [plan]
+    ignore_changes  = [plan, plan_option]
   }
 }
 
