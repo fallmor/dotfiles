@@ -9,6 +9,7 @@
     (modulesPath + "/profiles/qemu-guest.nix")
     ./disko.nix
     ./frenchio.nix
+    ./healthcheck.nix
     ../../modules/nix-gc.nix
   ];
 

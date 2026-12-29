@@ -26,6 +26,7 @@ in
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
+      ExecStartPre = "${lib.getExe config.services.tailscale.package} wait";
       ExecStart = "${lib.getExe config.services.tailscale.package} funnel --bg --yes ${toString port}";
       TimeoutStartSec = 30;
       Restart = "on-failure";
