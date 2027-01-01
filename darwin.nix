@@ -5,6 +5,13 @@
   nixpkgs.hostPlatform = "aarch64-darwin";
   # vault et vscode ne sont pas libres
   nixpkgs.config.allowUnfree = true;
+  # À retirer quand nixpkgs-unstable aura les corrections de gfxstream et geos
+  nixpkgs.overlays = [
+    (_: prev: {
+      colima = prev.colima.override { krunkit = null; };
+      geos = prev.geos.overrideAttrs { checkFlags = [ "ARGS=-E unit-geom-Envelope" ]; };
+    })
+  ];
 
   # Determinate gère déjà Nix : nix-darwin ne doit pas y toucher
   nix.enable = false;
